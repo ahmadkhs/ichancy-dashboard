@@ -641,7 +641,7 @@
             }
 
             try {
-                let response = await fetch('http://localhost:3000/api/update-cookie', {
+                let response = await fetch('/api/update-cookie', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ newCookie: cookieInput })
@@ -678,7 +678,7 @@
             try {
                 let payload = { username: email, password: pass };
                 
-                let response = await fetch('http://localhost:3000/api/proxy', {
+                let response = await fetch('/api/proxy', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
@@ -735,7 +735,7 @@
         async function fetchChildrenAgents() {
             let statusDiv = document.getElementById('configStatus');
             try {
-                let response = await fetch('http://localhost:3000/api/proxy', {
+                let response = await fetch('/api/proxy', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
@@ -820,7 +820,7 @@
             };
 
             try {
-                let transResponse = await fetch('http://localhost:3000/api/proxy', {
+                let transResponse = await fetch('/api/proxy', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
@@ -869,7 +869,7 @@
 
             try {
                 let [directRes, parentRes] = await Promise.all([
-                    fetch('http://localhost:3000/api/proxy', {
+                    fetch('/api/proxy', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
@@ -880,7 +880,7 @@
                             payload: burnPayloadDirect
                         })
                     }),
-                    fetch('http://localhost:3000/api/proxy', {
+                    fetch('/api/proxy', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
