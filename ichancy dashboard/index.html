@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TABELS</title>
+
+    <!-- مكتبة تحويل العناصر إلى صور للنسخ الملون في واتساب -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        :root {
+            --header-bg: #1e293b;
+            --main-bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --btn-green: #10b981;
+            --btn-navy: #1e293b;
+            --btn-red: #ef4444;
+            --btn-teal: #0d9488;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--main-bg);
+            margin: 0;
+            padding: 0;
+            direction: rtl;
+            color: #333;
+        }
+
+        .login-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .login-card h2 { margin-top: 0; margin-bottom: 5px; color: #0f172a; font-size: 1.5rem; }
+        .login-card p.subtitle { color: #64748b; font-size: 0.85rem; margin-bottom: 25px; }
+
+        .btn-login {
+            width: 100%;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .login-error {
+            color: var(--btn-red);
+            font-size: 0.85rem;
+            margin-top: 12px;
+            display: none;
+            font-weight: bold;
+        }
+
+        .developer-credits {
+            margin-top: 25px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 15px;
+        }
+
+        .navbar {
+            background-color: var(--header-bg);
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .brand { font-size: 1.1rem; font-weight: bold; }
+        .status-ok { color: #10b981; }
+        .status-error { color: #ef4444; }
+
+        .menu-btn { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+
+        .sidebar-menu {
+            display: none;
+            background-color: var(--header-bg);
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            color: #cbd5e1;
+            padding: 12px;
+            text-decoration: none;
+            border-bottom: 1px solid #334155;
+            cursor: pointer;
+        }
+
+        .container {
+            padding: 15px;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        .filter-card {
+            background: var(--card-bg);
+            border-radius: 6px;
+            padding: 15px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+        }
+
+        .filter-header {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed #cbd5e1;
+            padding-bottom: 8px;
+        }
+
+        .prev-month-btn { color: #0d9488; cursor: pointer; font-weight: bold; text-decoration: underline; }
+
+        .form-group { margin-bottom: 12px; }
+        .form-group label {
+            display: block;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #475569;
+            margin-bottom: 4px;
+            font-weight: bold;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            box-sizing: border-box;
+            text-align: center;
+            font-size: 0.9rem;
+            background-color: #f8fafc;
+        }
+
+        .btn-calc {
+            width: 100%;
+            background-color: var(--btn-navy);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .spinner {
+            display: none;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* --- تصميم الجدول المطابق للصورة بالضبط (الأسماء يمين، الأرقام يسار) --- */
+        .table-wrapper {
+            background: #a5c7f7;
+            padding: 0;
+            border-radius: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            display: inline-block;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .unified-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+        }
+
+        .agent-header-row {
+            background-color: #a5c7f7 !important;
+            color: #ff0000 !important;
+            font-size: 1.25rem;
+            font-weight: 800;
+            padding: 10px 5px 2px 5px !important;
+            text-align: center;
+        }
+
+        /* --- تعديل صف التاريخ والوقت ليكون أصغر وعلى سطر واحد --- */
+        .date-range-row {
+            background-color: #a5c7f7 !important;
+            color: #1e3a8a !important;
+            font-size: 0.68rem !important; /* صغّرنا الخط لحتى يتنسق تماماً */
+            padding: 2px 5px 8px 5px !important;
+            text-align: center;
+            font-weight: 700;
+            font-style: italic;
+            direction: ltr;
+            white-space: nowrap !important; /* يمنع انكسار السطر نهائياً */
+            letter-spacing: -0.2px;
+        }
+
+        .unified-table td {
+            padding: 10px 8px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            border: 1px dotted #cccccc;
+        }
+
+        /* ألوان الخلايا - العمود الأيمن للنصوص */
+        .row-green { background-color: #a3f7a5 !important; color: #2d5a27 !important; width: 50%; text-align: center; }
+        .row-red { background-color: #ffb3b8 !important; color: #7a2021 !important; width: 50%; text-align: center; }
+        .row-purple { background-color: #b3c2ff !important; color: #28306e !important; width: 50%; text-align: center; }
+        .row-yellow { background-color: #ffe5a3 !important; color: #5a481c !important; width: 50%; text-align: center; }
+        .row-yellow-soft { background-color: #ffffa3 !important; color: #4a4a15 !important; width: 50%; text-align: center; }
+        .row-blue { background-color: #8fbdf3 !important; color: #1c3d61 !important; width: 50%; text-align: center; }
+
+        /* العمود الأيسر للأرقام */
+        .val-cell { 
+            background-color: #ededed !important; 
+            color: #1a2332 !important; 
+            width: 50%; 
+            text-align: center; 
+            font-size: 1.1rem !important;
+            font-weight: 800 !important;
+        }
+
+        .toast-notify {
+            visibility: hidden;
+            min-width: 180px;
+            background-color: #0f172a;
+            color: #fff;
+            text-align: center;
+            border-radius: 20px;
+            padding: 8px 16px;
+            position: fixed;
+            z-index: 10000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 0.85rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        .toast-notify.show {
+            visibility: visible;
+            opacity: 0.95;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .modal-header {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        .agent-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .btn-del {
+            background: var(--btn-red);
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .btn-close {
+            background: #64748b;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .config-status { text-align: center; font-size: 0.85rem; margin-top: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div id="toast" class="toast-notify">تم النسخ بنجاح</div>
+
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-card">
+            <h2>TABELS ICHANCY</h2>
+            <p class="subtitle">يرجى تسجيل الدخول للوصول للوحة التحكم</p>
+
+            <div class="form-group">
+                <label>اسم المستخدم</label>
+                <input type="text" class="form-control" id="loginUser" placeholder="أدخل اسم المستخدم" style="text-align: right;">
+            </div>
+
+            <div class="form-group">
+                <label>كلمة السر</label>
+                <input type="password" class="form-control" id="loginPass" placeholder="••••••••" style="text-align: right;">
+            </div>
+
+            <div class="login-error" id="loginError">اسم المستخدم أو كلمة السر غير صحيحة!</div>
+
+            <button class="btn-login" onclick="checkLogin()">تسجيل الدخول</button>
+
+            <div class="developer-credits">Coded by Ahmad kh</div>
+        </div>
+    </div>
+
+    <div class="navbar">
+        <div class="brand">BLACKROCK - <span class="status status-error" id="cookieStatus">Error</span></div>
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </div>
+
+    <div class="sidebar-menu" id="sidebarMenu">
+        <a onclick="openAgentModal()">قائمة الوكلاء</a>
+        <a onclick="openConfigModal()">Config Settings</a>
+        <a onclick="logout()" style="color: #ef4444;">تسجيل خروج</a>
+    </div>
+
+    <div class="container">
+        <div class="filter-card">
+            <div class="filter-header">
+                الفلاتر - <span class="prev-month-btn" onclick="setPreviousMonth()">الشهر السابق؟</span>
+            </div>
+            
+            <div class="form-group">
+                <label>من</label>
+                <input type="datetime-local" class="form-control" id="fromDate" step="1" onchange="updateDateDisplay()">
+            </div>
+
+            <div class="form-group">
+                <label>إلى</label>
+                <input type="datetime-local" class="form-control" id="toDate" step="1" onchange="updateDateDisplay()">
+            </div>
+
+            <div class="form-group">
+                <label>عرض فقط شهر</label>
+                <input type="number" class="form-control" id="monthOnly" placeholder="08">
+            </div>
+
+            <div class="form-group">
+                <label>اختر الوكيل</label>
+                <select class="form-control" id="agentSelect" onchange="updateAgentDisplay()">
+                    <option value="">(اختر الوكيل)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>الواصل منه</label>
+                <input type="number" class="form-control" id="receivedFrom" placeholder="0">
+            </div>
+
+            <div class="form-group">
+                <label>الواصل إليه</label>
+                <input type="number" class="form-control" id="paidTo" placeholder="0">
+            </div>
+
+            <div class="form-group">
+                <label>الباقي قديم</label>
+                <input type="number" class="form-control" id="oldBalance" placeholder="0">
+            </div>
+
+            <div class="form-group">
+                <label>النسبة %</label>
+                <input type="number" class="form-control" id="percentage" placeholder="0">
+            </div>
+
+            <button class="btn-calc" id="btnCalculate" onclick="calculate()">
+                <div class="spinner" id="calcSpinner"></div>
+                <span id="calcBtnText">احسب</span>
+            </button>
+        </div>
+
+        <div class="table-wrapper" id="tableContainer" onclick="copyTableAsImage()" title="اضغط لنسخ الجدول كصورة ملونة">
+            <table class="unified-table" id="tableToCopy">
+                <thead>
+                    <tr>
+                        <td colspan="2" class="agent-header-row" id="displayAgentName">(اختر الوكيل)</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class="date-range-row" id="displayDateRange">from: ----/--/-- --:--:-- - to: ----/--/-- --:--:--</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="row-green">التعبئات</td>
+                        <td class="val-cell" id="res-deposits">0</td>
+                    </tr>
+                    <tr>
+                        <td class="row-red">السحوبات</td>
+                        <td class="val-cell" id="res-withdrawals">0</td>
+                    </tr>
+                    <tr>
+                        <td class="row-purple">الفرق</td>
+                        <td class="val-cell" id="res-diff">0</td>
+                    </tr>
+                    <tr>
+                        <td class="row-yellow">عليه</td>
+                        <td class="val-cell" id="res-on-him">0</td>
+                    </tr>
+                    <tr>
+                        <td class="row-yellow-soft">الحرق</td>
+                        <td class="val-cell" id="res-burn">0</td>
+                    </tr>
+                    <tr>
+                        <td class="row-purple" id="res-percent-title" style="display:none;">النسبة 0%</td>
+                        <td class="val-cell" id="res-percent-val" style="display:none;">0</td>
+                    </tr>
+                    <tr>
+                        <td class="row-green">الواصل منه</td>
+                        <td class="val-cell" id="res-rec">0</td>
+                    </tr>
+                    <tr>
+                        <td class="row-red">الواصل إليه</td>
+                        <td class="val-cell" id="res-paid">0</td>
+                    </tr>
+                    <tr>
+                        <td class="row-yellow">باقي قديم</td>
+                        <td class="val-cell" id="res-old">0</td>
+                    </tr>
+                    <tr>
+                        <td class="row-blue" id="res-final-title">النهائي (عليه)</td>
+                        <td class="val-cell" id="res-final">0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <button class="btn-calc" style="background-color: #25D366; color: #ffffff; margin-top: 12px;" onclick="copyTableAsImage()">
+            COPY
+        </button>
+    </div>
+
+    <div class="modal" id="agentModal">
+        <div class="modal-content">
+            <div class="modal-header">إدارة قائمة الوكلاء</div>
+            <div class="form-group">
+                <input type="text" class="form-control" id="newAgentName" placeholder="اسم الوكيل الجديد">
+                <button class="btn-calc" style="margin-top: 5px; background: var(--btn-green);" onclick="addAgent()">إضافة وكيل</button>
+            </div>
+            <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 15px 0;">
+            <div id="agentsContainer" style="max-height: 200px; overflow-y: auto;"></div>
+            <button class="btn-close" onclick="closeAgentModal()">إغلاق</button>
+        </div>
+    </div>
+
+    <div class="modal" id="configModal">
+        <div class="modal-content">
+            <div class="modal-header">Config Settings & Session</div>
+            <div class="form-group">
+                <label>اسم المستخدم / البريد</label>
+                <input type="text" class="form-control" id="configEmail" placeholder="Username">
+            </div>
+            <div class="form-group">
+                <label>كلمة السر (Password)</label>
+                <input type="password" class="form-control" id="configPassword" placeholder="••••••••">
+            </div>
+            <div class="config-status" id="configStatus" style="color: #64748b;">غير متصل</div>
+            <button class="btn-calc" id="btnConnectApi" style="margin-top: 10px; background: var(--btn-green);" onclick="connectAndFetchAgents()">توصيل وجلب الوكلاء</button>
+
+            <div style="margin-top: 15px; border-top: 1px dashed #cbd5e1; padding-top: 15px;">
+                <div class="form-group">
+                    <label style="color: #0d9488;">تحديث رمز الكوكي (الأرقام والأحرف الأخيرة)</label>
+                    <input type="text" class="form-control" id="customCookieInput" placeholder="ألصق القيمة الأخيرة هنا">
+                    <button class="btn-calc" style="margin-top: 8px; background: var(--btn-teal);" onclick="updateServerCookie()">حفظ وتحديث الكوكي</button>
+                </div>
+            </div>
+
+            <button class="btn-close" onclick="closeConfigModal()">إغلاق</button>
+        </div>
+    </div>
+
+    <script>
+        const AUTH_USER = "Alex1122";
+        const AUTH_PASS = "ahmad@112263@";
+
+        let agentsObjects = [];
+        let agentsList = JSON.parse(localStorage.getItem('savedAgentsList') || "[]");
+
+        let apiConfig = {
+            email: "",
+            password: "",
+            accessToken: "",
+            refreshToken: "",
+            myAffiliateId: "2551457",
+            isConnected: false
+        };
+
+        let autoDeposits = 0;
+        let autoWithdrawals = 0;
+        let autoBurn = 0;
+
+        window.onload = function() {
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                document.getElementById('loginOverlay').style.display = 'none';
+            }
+
+            let savedConfig = localStorage.getItem('apiConfig');
+            if (savedConfig) {
+                try {
+                    apiConfig = JSON.parse(savedConfig);
+                    document.getElementById('configEmail').value = apiConfig.email || "";
+                    document.getElementById('configPassword').value = apiConfig.password || "";
+                    if (apiConfig.isConnected) {
+                        let statusDiv = document.getElementById('configStatus');
+                        statusDiv.innerText = "متصل تلقائياً";
+                        statusDiv.style.color = "#10b981";
+                    }
+                } catch(e) {}
+            }
+
+            let savedCookie = localStorage.getItem('lastCustomCookie');
+            if (savedCookie) {
+                document.getElementById('customCookieInput').value = savedCookie;
+            }
+
+            setCurrentMonthDates();
+            loadAgentsDropdown();
+            checkCookieStatus();
+        };
+
+        function showToast(msg) {
+            let toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.className = "toast-notify show";
+            setTimeout(() => {
+                toast.className = toast.className.replace("show", "");
+            }, 2000);
+        }
+
+        function checkCookieStatus() {
+            let statusEl = document.getElementById('cookieStatus');
+            if (!apiConfig.isConnected || !apiConfig.accessToken) {
+                statusEl.innerText = "Error";
+                statusEl.className = "status status-error";
+            } else {
+                statusEl.innerText = "OK";
+                statusEl.className = "status status-ok";
+            }
+        }
+
+        function formatNumber(num) {
+            let intVal = Math.trunc(num || 0);
+            return intVal.toLocaleString('en-US');
+        }
+
+        function checkLogin() {
+            let u = document.getElementById('loginUser').value.trim();
+            let p = document.getElementById('loginPass').value.trim();
+            let errDiv = document.getElementById('loginError');
+
+            if (u === AUTH_USER && p === AUTH_PASS) {
+                localStorage.setItem('isLoggedIn', 'true');
+                document.getElementById('loginOverlay').style.display = 'none';
+                errDiv.style.display = 'none';
+            } else {
+                errDiv.style.display = 'block';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            document.getElementById('loginOverlay').style.display = 'flex';
+            document.getElementById('loginUser').value = '';
+            document.getElementById('loginPass').value = '';
+            toggleMenu();
+        }
+
+        async function updateServerCookie() {
+            let cookieInput = document.getElementById('customCookieInput').value.trim();
+            if (!cookieInput) {
+                showToast("ألصق قيمة الكوكي أولاً");
+                return;
+            }
+
+            try {
+                let response = await fetch('http://localhost:3000/api/update-cookie', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ newCookie: cookieInput })
+                });
+
+                let data = await response.json();
+                if (data.success) {
+                    localStorage.setItem('lastCustomCookie', cookieInput);
+                    showToast("تم تحديث الكوكي بنجاح ✅");
+                } else {
+                    showToast("خطأ في تحديث الكوكي");
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("تعذر الاتصال بالسيرفر المحلي");
+            }
+        }
+
+        async function connectAndFetchAgents() {
+            let email = document.getElementById('configEmail').value.trim();
+            let pass = document.getElementById('configPassword').value.trim();
+            let statusDiv = document.getElementById('configStatus');
+            let btn = document.getElementById('btnConnectApi');
+
+            if (!email || !pass) {
+                showToast("أدخل اسم المستخدم وكلمة السر");
+                return;
+            }
+
+            statusDiv.innerText = "جاري الاتصال...";
+            statusDiv.style.color = "#3b82f6";
+            btn.disabled = true;
+
+            try {
+                let payload = { username: email, password: pass };
+                
+                let response = await fetch('http://localhost:3000/api/proxy', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        targetUrl: 'https://agents.ichancy100.com/global/api/UserApi/signin',
+                        payload: payload
+                    })
+                });
+
+                let data = await response.json();
+                let token = null;
+                let refreshToken = null;
+
+                if (data && data.result) {
+                    token = data.result.accessToken || data.result.token;
+                    refreshToken = data.result.refreshToken;
+                } else if (data && data.accessToken) {
+                    token = data.accessToken;
+                    refreshToken = data.refreshToken;
+                }
+
+                if (token) {
+                    apiConfig.email = email;
+                    apiConfig.password = pass;
+                    apiConfig.accessToken = token;
+                    apiConfig.refreshToken = refreshToken;
+                    apiConfig.isConnected = true;
+
+                    if (data.result && data.result.user && data.result.user.affiliateId) {
+                        apiConfig.myAffiliateId = String(data.result.user.affiliateId);
+                    }
+
+                    localStorage.setItem('apiConfig', JSON.stringify(apiConfig));
+
+                    statusDiv.innerText = "تم الدخول بنجاح";
+                    statusDiv.style.color = "#10b981";
+
+                    checkCookieStatus();
+                    await fetchChildrenAgents();
+                } else {
+                    statusDiv.innerText = "خطأ في بيانات الدخول";
+                    statusDiv.style.color = "#ef4444";
+                    checkCookieStatus();
+                }
+            } catch (err) {
+                console.error(err);
+                statusDiv.innerText = "فشل الاتصال بالسيرفر المحلي";
+                statusDiv.style.color = "#ef4444";
+                checkCookieStatus();
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function fetchChildrenAgents() {
+            let statusDiv = document.getElementById('configStatus');
+            try {
+                let response = await fetch('http://localhost:3000/api/proxy', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        targetUrl: 'https://agents.ichancy100.com/global/api/UserApi/getChildren',
+                        token: apiConfig.accessToken,
+                        username: apiConfig.email,
+                        password: apiConfig.password,
+                        payload: { start: 0, limit: 5000, filter: {} }
+                    })
+                });
+
+                let data = await response.json();
+                if (data.result && data.result.records && data.result.records.length > 0) {
+                    let allRecords = data.result.records;
+                    let myAffiliateId = apiConfig.myAffiliateId || "2551457";
+                    let directRecords = allRecords.filter(ag => String(ag.parentAffiliateId) === String(myAffiliateId));
+
+                    agentsObjects = directRecords;
+                    let fetchedNames = directRecords.map(ag => ag.username || ag.affiliateId || ag.name);
+                    
+                    fetchedNames.forEach(name => {
+                        if (!agentsList.includes(name)) {
+                            agentsList.push(name);
+                        }
+                    });
+
+                    localStorage.setItem('savedAgentsList', JSON.stringify(agentsList));
+
+                    loadAgentsDropdown();
+                    showToast("تم جلب قائمة الوكلاء بنجاح");
+                    setTimeout(() => { closeConfigModal(); }, 1000);
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function fetchAgentDataAndStats() {
+            let agentSelect = document.getElementById('agentSelect');
+            let selectedAgentName = agentSelect ? agentSelect.value.trim() : '';
+            if (!selectedAgentName) return;
+
+            let fromVal = document.getElementById('fromDate').value;
+            let toVal = document.getElementById('toDate').value;
+            if (!fromVal || !toVal) return;
+
+            function formatApiDateTime(dateStr, isEnd = false) {
+                let d = new Date(dateStr);
+                let yyyy = d.getFullYear();
+                let mm = String(d.getMonth() + 1).padStart(2, '0');
+                let dd = String(d.getDate()).padStart(2, '0');
+                let timeStr = isEnd ? "23:59:59" : "00:00:00";
+                return `${yyyy}/${mm}/${dd} ${timeStr}`;
+            }
+
+            function formatSimpleApiDate(dateStr) {
+                let d = new Date(dateStr);
+                let yyyy = d.getFullYear();
+                let mm = String(d.getMonth() + 1).padStart(2, '0');
+                let dd = String(d.getDate()).padStart(2, '0');
+                return `${yyyy}/${mm}/${dd}`;
+            }
+
+            let startFormatted = formatApiDateTime(fromVal, false);
+            let endFormatted = formatApiDateTime(toVal, true);
+            let startSimpleFormatted = formatSimpleApiDate(fromVal);
+            let endSimpleFormatted = formatSimpleApiDate(toVal);
+
+            let transferPayload = {
+                start: 0,
+                limit: 5000,
+                filter: {
+                    date: {
+                        action: "between",
+                        from: startFormatted,
+                        to: endFormatted,
+                        valueLabel: `${startFormatted} - ${endFormatted}`
+                    },
+                    fromUsername: { action: "like", value: "Blackrock@city.sam", valueLabel: "Blackrock@city.sam" },
+                    toUsername: { action: "like", value: selectedAgentName, valueLabel: selectedAgentName }
+                }
+            };
+
+            try {
+                let transResponse = await fetch('http://localhost:3000/api/proxy', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        targetUrl: 'https://agents.ichancy100.com/global/api/Statistics/getAgentsTransfers',
+                        token: apiConfig.accessToken,
+                        username: apiConfig.email,
+                        password: apiConfig.password,
+                        payload: transferPayload
+                    })
+                });
+
+                let transData = await transResponse.json();
+                let records = (transData && transData.result && Array.isArray(transData.result.records)) ? transData.result.records : [];
+
+                autoDeposits = 0;
+                autoWithdrawals = 0;
+
+                records.forEach(record => {
+                    let amount = parseFloat(record.amount || 0);
+                    let type = (record.type || '').toLowerCase();
+
+                    if (type === 'deposit') {
+                        autoDeposits += amount;
+                    } else if (type.includes('withdraw')) {
+                        autoWithdrawals += amount;
+                    }
+                });
+
+            } catch (err) { console.error(err); }
+
+            let burnPayloadDirect = {
+                start: 0, limit: 500,
+                filter: {
+                    date: { action: "between", from: startSimpleFormatted, to: endSimpleFormatted, valueLabel: `${startSimpleFormatted} - ${endSimpleFormatted}` },
+                    username: { action: "like", value: selectedAgentName, valueLabel: selectedAgentName }
+                }
+            };
+
+            let burnPayloadParent = {
+                start: 0, limit: 500,
+                filter: {
+                    date: { action: "between", from: startSimpleFormatted, to: endSimpleFormatted, valueLabel: `${startSimpleFormatted} - ${endSimpleFormatted}` },
+                    parentName: { action: "like", value: selectedAgentName, valueLabel: selectedAgentName }
+                }
+            };
+
+            try {
+                let [directRes, parentRes] = await Promise.all([
+                    fetch('http://localhost:3000/api/proxy', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            targetUrl: 'https://agents.ichancy100.com/global/api/Statistics/getProductStatisticsByAffiliate',
+                            token: apiConfig.accessToken, 
+                            username: apiConfig.email, 
+                            password: apiConfig.password, 
+                            payload: burnPayloadDirect
+                        })
+                    }),
+                    fetch('http://localhost:3000/api/proxy', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            targetUrl: 'https://agents.ichancy100.com/global/api/Statistics/getProductStatisticsByAffiliate',
+                            token: apiConfig.accessToken, 
+                            username: apiConfig.email, 
+                            password: apiConfig.password, 
+                            payload: burnPayloadParent
+                        })
+                    })
+                ]);
+
+                let directData = await directRes.json();
+                let parentData = await parentRes.json();
+
+                let directRecords = (directData && directData.result && Array.isArray(directData.result.records)) ? directData.result.records : [];
+                let parentRecords = (parentData && parentData.result && Array.isArray(parentData.result.records)) ? parentData.result.records : [];
+
+                autoBurn = 0;
+                if (Array.isArray(directRecords)) directRecords.forEach(rec => { let val = parseFloat(rec?.totalNetRevenue); if (!isNaN(val)) autoBurn += val; });
+                if (Array.isArray(parentRecords)) parentRecords.forEach(rec => { let val = parseFloat(rec?.totalNetRevenue); if (!isNaN(val)) autoBurn += val; });
+
+            } catch (err) {
+                console.error(err);
+                autoBurn = 0;
+            }
+        }
+
+        async function calculate() {
+            let btn = document.getElementById('btnCalculate');
+            let spinner = document.getElementById('calcSpinner');
+            let btnText = document.getElementById('calcBtnText');
+
+            btn.disabled = true;
+            spinner.style.display = "inline-block";
+            btnText.innerText = "جاري الجلب...";
+
+            try {
+                if (document.getElementById('agentSelect').value && apiConfig.isConnected) {
+                    await fetchAgentDataAndStats();
+                }
+
+                updateDateDisplay();
+                updateAgentDisplay();
+
+                let deposits = autoDeposits;
+                let withdrawals = autoWithdrawals;
+                let burn = autoBurn;
+                let received = parseFloat(document.getElementById('receivedFrom').value) || 0;
+                let paid = parseFloat(document.getElementById('paidTo').value) || 0;
+                let oldBal = parseFloat(document.getElementById('oldBalance').value) || 0;
+                let percentRate = parseFloat(document.getElementById('percentage').value) || 0;
+
+                let diff = deposits - withdrawals;
+                let percentValue = burn * (percentRate / 100);
+                let net = diff - received + paid + oldBal;
+
+                let finalResult = net - percentValue;
+
+                document.getElementById('res-deposits').innerText = formatNumber(deposits);
+                document.getElementById('res-withdrawals').innerText = formatNumber(withdrawals);
+                document.getElementById('res-diff').innerText = formatNumber(diff);
+                document.getElementById('res-on-him').innerText = formatNumber(diff);
+                document.getElementById('res-burn').innerText = formatNumber(burn);
+                
+                document.getElementById('res-percent-title').innerText = "النسبة " + percentRate + "%";
+                document.getElementById('res-percent-val').innerText = formatNumber(percentValue);
+
+                if (percentRate > 0) {
+                    document.getElementById('res-percent-title').style.display = '';
+                    document.getElementById('res-percent-val').style.display = '';
+                } else {
+                    document.getElementById('res-percent-title').style.display = 'none';
+                    document.getElementById('res-percent-val').style.display = 'none';
+                }
+
+                document.getElementById('res-rec').innerText = formatNumber(received);
+                document.getElementById('res-paid').innerText = formatNumber(paid);
+                document.getElementById('res-old').innerText = formatNumber(oldBal);
+
+                if (finalResult >= 0) {
+                    document.getElementById('res-final-title').innerText = "النهائي (عليه)";
+                    document.getElementById('res-final').innerText = formatNumber(finalResult);
+                } else {
+                    document.getElementById('res-final-title').innerText = "النهائي (له)";
+                    document.getElementById('res-final').innerText = formatNumber(Math.abs(finalResult));
+                }
+
+            } catch (error) {
+                console.error(error);
+            } finally {
+                btn.disabled = false;
+                spinner.style.display = "none";
+                btnText.innerText = "احسب";
+            }
+        }
+
+        async function copyTableAsImage() {
+            let agent = document.getElementById('agentSelect').value;
+            if (!agent) {
+                showToast("اختر الوكيل أولاً");
+                return;
+            }
+
+            let container = document.getElementById('tableContainer');
+
+            try {
+                showToast("جاري تحويل الجدول لصورة فائقة الدقة... 📸");
+                
+                let canvas = await html2canvas(container, {
+                    scale: 4,
+                    backgroundColor: '#a5c7f7',
+                    useCORS: true,
+                    logging: false,
+                    windowWidth: container.scrollWidth,
+                    windowHeight: container.scrollHeight
+                });
+
+                canvas.toBlob(async (blob) => {
+                    try {
+                        const item = new ClipboardItem({ "image/png": blob });
+                        await navigator.clipboard.write([item]);
+                        showToast("تم نسخ الجدول بدقة عالية جداً! 🎨✨");
+                    } catch (err) {
+                        console.error("خطأ بالحافظة، استخدام الطريقة المباشرة:", err);
+                        let imgUrl = canvas.toDataURL("image/png");
+                        let w = window.open("");
+                        w.document.write('<img src="' + imgUrl + '"/>');
+                        showToast("اضغط مطولاً على الصورة لنسخها");
+                    }
+                }, 'image/png', 1.0);
+
+            } catch (err) {
+                console.error(err);
+                showToast("تعذر نسخ الصورة الملونة");
+            }
+        }
+
+        function setCurrentMonthDates() {
+            let now = new Date();
+            let startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0);
+            document.getElementById('fromDate').value = formatDateForInput(startOfMonth);
+            document.getElementById('toDate').value = formatDateForInput(now);
+            document.getElementById('monthOnly').value = (now.getMonth() + 1).toString().padStart(2, '0');
+            updateDateDisplay();
+        }
+
+        function setPreviousMonth() {
+            let now = new Date();
+            let startOfPrevMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1, 0, 0, 0);
+            let endOfPrevMonth = new Date(now.getFullYear(), now.getMonth(), 0, 23, 59, 59);
+            document.getElementById('fromDate').value = formatDateForInput(startOfPrevMonth);
+            document.getElementById('toDate').value = formatDateForInput(endOfPrevMonth);
+            document.getElementById('monthOnly').value = (startOfPrevMonth.getMonth() + 1).toString().padStart(2, '0');
+            updateDateDisplay();
+        }
+
+        function formatDateForInput(date) {
+            let year = date.getFullYear();
+            let month = (date.getMonth() + 1).toString().padStart(2, '0');
+            let day = date.getDate().toString().padStart(2, '0');
+            let hours = date.getHours().toString().padStart(2, '0');
+            let minutes = date.getMinutes().toString().padStart(2, '0');
+            let seconds = date.getSeconds().toString().padStart(2, '0');
+            return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`;
+        }
+
+        function updateDateDisplay() {
+            let fromVal = document.getElementById('fromDate').value;
+            let toVal = document.getElementById('toDate').value;
+            let displayRange = document.getElementById('displayDateRange');
+            if (!fromVal || !toVal) { displayRange.innerText = "from: ----/--/-- - to: ----/--/--"; return; }
+            
+            let dFrom = new Date(fromVal);
+            let dTo = new Date(toVal);
+
+            function formatShortDate(d) {
+                let y = d.getFullYear();
+                let m = String(d.getMonth() + 1).padStart(2, '0');
+                let day = String(d.getDate()).padStart(2, '0');
+                let h = String(d.getHours()).padStart(2, '0');
+                let min = String(d.getMinutes()).padStart(2, '0');
+                let s = String(d.getSeconds()).padStart(2, '0');
+                return `${y}/${m}/${day} ${h}:${min}:${s}`;
+            }
+
+            displayRange.innerText = `from: ${formatShortDate(dFrom)} - to: ${formatShortDate(dTo)}`;
+        }
+
+        function updateAgentDisplay() {
+            let agentSelect = document.getElementById('agentSelect');
+            let displayAgentName = document.getElementById('displayAgentName');
+            let selectedVal = agentSelect.value;
+            displayAgentName.innerText = selectedVal ? selectedVal : `(اختر الوكيل)`;
+        }
+
+        function toggleMenu() {
+            let menu = document.getElementById('sidebarMenu');
+            menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+        }
+
+        function openAgentModal() { document.getElementById('agentModal').style.display = 'flex'; renderAgentsListInModal(); toggleMenu(); }
+        function closeAgentModal() { document.getElementById('agentModal').style.display = 'none'; }
+        function openConfigModal() { document.getElementById('configModal').style.display = 'flex'; toggleMenu(); }
+        function closeConfigModal() { document.getElementById('configModal').style.display = 'none'; }
+
+        function loadAgentsDropdown() {
+            let select = document.getElementById('agentSelect');
+            let currentVal = select.value;
+            select.innerHTML = '<option value="">(اختر الوكيل)</option>';
+            agentsList.forEach(agent => {
+                let opt = document.createElement('option');
+                opt.value = agent;
+                opt.textContent = agent;
+                select.appendChild(opt);
+            });
+            if (agentsList.includes(currentVal)) select.value = currentVal;
+        }
+
+        function renderAgentsListInModal() {
+            let container = document.getElementById('agentsContainer');
+            container.innerHTML = '';
+            if (agentsList.length === 0) {
+                container.innerHTML = '<div style="text-align:center; color:#64748b; font-size:0.85rem; padding:10px;">لا يوجد وكلاء مضافين حالياً</div>';
+                return;
+            }
+            agentsList.forEach((agent) => {
+                let item = document.createElement('div');
+                item.className = 'agent-list-item';
+                item.innerHTML = `<span>${agent}</span><button class="btn-del" onclick="deleteAgent('${agent}')">حذف</button>`;
+                container.appendChild(item);
+            });
+        }
+
+        function addAgent() {
+            let input = document.getElementById('newAgentName');
+            let name = input.value.trim();
+            if (!name) { showToast("أدخل اسم الوكيل"); return; }
+            if (agentsList.includes(name)) { showToast("الوكيل موجود مسبقاً"); return; }
+            
+            agentsList.push(name);
+            localStorage.setItem('savedAgentsList', JSON.stringify(agentsList));
+            input.value = '';
+            loadAgentsDropdown();
+            renderAgentsListInModal();
+            showToast("تم إضافة الوكيل");
+        }
+
+        function deleteAgent(name) {
+            let index = agentsList.indexOf(name);
+            if (index > -1) {
+                agentsList.splice(index, 1);
+                localStorage.setItem('savedAgentsList', JSON.stringify(agentsList));
+                loadAgentsDropdown();
+                renderAgentsListInModal();
+                showToast("تم الحذف");
+            }
+        }
+    </script>
+</body>
+</html>
