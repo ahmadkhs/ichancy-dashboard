@@ -91,7 +91,18 @@ app.post('/api/proxy', async (req, res) => {
 
         clearTimeout(timeoutId);
 
-        let data = await response.json();
+        const rawText = await response.text();
+        let data;
+        try {
+            data = JSON.parse(rawText);
+        } catch (parseErr) {
+            console.error("❌ الرد مش JSON. الحالة:", response.status, "| أول جزء من الرد:", rawText.slice(0, 400));
+            return res.status(502).json({
+                error: "الموقع الهدف رجّع صفحة مش بيانات (ممكن يكون حظر أمني)",
+                targetStatus: response.status,
+                preview: rawText.slice(0, 400)
+            });
+        }
         res.status(response.status).json(data);
     } catch (err) {
         console.error("❌ Proxy error:", err.message);
